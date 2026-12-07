@@ -64,6 +64,7 @@ su proceso. Las referencias están en references/ y el script en scripts/auditar
 | `references/informe-plantilla.md` | Formato del entregable por prioridad (crítico, importante, oportunidad) |
 | `scripts/auditar.py` | Auditoría automática de una página y de `robots.txt` / `llms.txt`. Python 3, sin dependencias |
 | `install.sh` | Instalador para varios agentes |
+| `LICENSE`, `NOTICE` | Licencia Apache 2.0 y aviso de autoría |
 
 ## Uso
 
@@ -83,5 +84,11 @@ git -C ~/.agents/skills/seo-geo-aeo pull
 ```
 Los enlaces apuntan a esa carpeta, así que todos los agentes reciben la actualización.
 
-## Licencia
-MIT. Hecha por [Sintérgica AI](https://www.sintergica.ai).
+## Licencia y autoría
+Creada por [Sintérgica AI](https://www.sintergica.ai). Se distribuye con la [Licencia Apache 2.0](LICENSE): puedes usarla, modificarla y compartirla gratis, también con fines comerciales, siempre que:
+
+- conserves el archivo [`NOTICE`](NOTICE) y los avisos de autoría en cada copia o versión modificada,
+- indiques en los archivos que cambiaste que fueron modificados,
+- no uses el nombre ni los logotipos de Sintérgica AI para presentar tu versión como oficial o respaldada por nosotros.
+
+Si la mencionas o la publicas, agradecemos el crédito: «seo-geo-aeo, de Sintérgica AI».

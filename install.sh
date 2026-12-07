@@ -1,4 +1,6 @@
 #!/usr/bin/env bash
+# Copyright 2026 Sintérgica AI
+# SPDX-License-Identifier: Apache-2.0
 # Instala la skill seo-geo-aeo para todos los agentes compatibles con SKILL.md.
 #
 #   ./install.sh                 en tu usuario (~/.agents/skills + enlaces)
@@ -20,7 +22,7 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --project) SCOPE="project"; if [ -n "${2:-}" ] && [ "${2#-}" = "$2" ]; then BASE="$2"; shift; else BASE="$PWD"; fi ;;
     --all) ALL=1 ;;
-    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    -h|--help) sed -n '4,13p' "$0"; exit 0 ;;
     *) echo "Opción desconocida: $1" >&2; exit 1 ;;
   esac
   shift

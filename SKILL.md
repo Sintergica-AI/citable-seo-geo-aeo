@@ -1,9 +1,9 @@
 ---
 name: seo-geo-aeo
 description: Audita y optimiza sitios web para buscadores (SEO), respuestas directas y fragmentos destacados (AEO) y asistentes de IA que citan fuentes como ChatGPT, Claude, Perplexity y Gemini (GEO). Úsala al optimizar SEO, GEO o AEO, revisar metadatos, schema.org, sitemap, robots.txt o llms.txt, o cuando una página no aparece en Google o en ChatGPT.
-license: MIT
+license: Apache-2.0
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Sintérgica AI
   repository: https://github.com/Sintergica-AI/seo-geo-aeo
 ---

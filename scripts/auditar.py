@@ -1,4 +1,6 @@
 #!/usr/bin/env python3
+# Copyright 2026 Sintérgica AI
+# SPDX-License-Identifier: Apache-2.0
 """Auditoría rápida SEO / AEO / GEO. Solo biblioteca estándar.
 
 Uso:
