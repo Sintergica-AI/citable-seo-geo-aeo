@@ -6,7 +6,7 @@
 - **AEO** (Answer Engine Optimization): que la página sea la respuesta directa a una pregunta, en fragmentos destacados y asistentes de voz.
 - **GEO** (Generative Engine Optimization): que ChatGPT, Claude, Perplexity, Gemini y AI Overviews la lean, confíen en ella y la citen.
 
-Sigue el formato abierto de skills (una carpeta con `SKILL.md`, `references/` y `scripts/`), así que funciona con Claude Code, Codex, Gemini CLI, Grok CLI, Hermes, Cursor, OpenCode y cualquier agente que lea ese formato. Funciona con cualquier stack (Next.js, Astro, WordPress, HTML estático) y en cualquier idioma. Antes de redactar, lee las reglas del proyecto (`CLAUDE.md`, `AGENTS.md`, guías de marca y de voz) y las respeta.
+Sigue el formato abierto de skills (una carpeta con `SKILL.md`, `references/` y `scripts/`), así que funciona con Kaná, Claude Code, Codex, Gemini CLI, Grok CLI, Hermes, Cursor, OpenCode y cualquier agente que lea ese formato. Funciona con cualquier stack (Next.js, Astro, WordPress, HTML estático) y en cualquier idioma. Antes de redactar, lee las reglas del proyecto (`CLAUDE.md`, `AGENTS.md`, guías de marca y de voz) y las respeta.
 
 ## Instalación
 
@@ -19,6 +19,7 @@ El instalador deja la skill en `~/.agents/skills/citable-seo-geo-aeo` y crea un 
 
 | Agente | Dónde la encuentra |
 |---|---|
+| Kaná (Lattice) | En su carpeta de skills y en la de cada perfil (enlace) |
 | Codex | `~/.agents/skills/` |
 | Grok CLI | `~/.agents/skills/` (también lee `~/.claude/skills/`) |
 | Claude Code | `~/.claude/skills/` (enlace) |

@@ -9,8 +9,8 @@
 #
 # La copia canónica vive en .agents/skills/citable-seo-geo-aeo, que leen Codex, Grok y
 # otros agentes. Para los que buscan en su propia carpeta se crea un enlace
-# simbólico: Claude Code (.claude), Gemini CLI (.gemini), Hermes (.hermes),
-# Cursor (.cursor) y OpenCode (.config/opencode, solo en el usuario).
+# simbólico en la carpeta de skills de cada agente instalado (Kaná, Claude
+# Code, Gemini CLI, Hermes y sus perfiles, Cursor, OpenCode).
 set -euo pipefail
 
 NAME="citable-seo-geo-aeo"
@@ -65,12 +65,19 @@ for agent in .claude .gemini .hermes .cursor; do
 done
 if [ "$SCOPE" = "user" ]; then
   link "$HOME/.config/opencode" "../../../.agents/skills/$NAME"
+  # Perfiles: cada uno tiene su propia carpeta de skills
+  for profile in "$HOME"/.hermes/profiles/*/; do
+    [ -d "$profile" ] || continue
+    ALL_SAVED=$ALL; ALL=1
+    link "${profile%/}" "../../../../.agents/skills/$NAME"
+    ALL=$ALL_SAVED
+  done
 fi
 
 # 3. Limpieza del nombre anterior (seo-geo-aeo): solo enlaces, nunca carpetas
 for old in "$BASE"/.claude/skills/seo-geo-aeo "$BASE"/.gemini/skills/seo-geo-aeo \
            "$BASE"/.hermes/skills/seo-geo-aeo "$BASE"/.cursor/skills/seo-geo-aeo \
-           "$BASE"/.config/opencode/skills/seo-geo-aeo; do
+           "$BASE"/.config/opencode/skills/seo-geo-aeo "$BASE"/.hermes/profiles/*/skills/seo-geo-aeo; do
   if [ -L "$old" ]; then rm "$old"; echo "· Enlace anterior retirado: $old"; fi
 done
 if [ -d "$BASE/.agents/skills/seo-geo-aeo" ]; then
