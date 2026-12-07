@@ -1,14 +1,16 @@
 ---
-name: seo-geo-aeo
-description: Audita y optimiza sitios web para buscadores (SEO), respuestas directas y fragmentos destacados (AEO) y asistentes de IA que citan fuentes como ChatGPT, Claude, Perplexity y Gemini (GEO). Úsala al optimizar SEO, GEO o AEO, revisar metadatos, schema.org, sitemap, robots.txt o llms.txt, o cuando una página no aparece en Google o en ChatGPT.
+name: citable-seo-geo-aeo
+description: Citable. Audita y optimiza sitios web para buscadores (SEO), respuestas directas y fragmentos destacados (AEO) y asistentes de IA que citan fuentes como ChatGPT, Claude, Perplexity y Gemini (GEO). Úsala al optimizar SEO, GEO o AEO, revisar metadatos, schema.org, sitemap, robots.txt o llms.txt, o cuando una página no aparece en Google o en ChatGPT.
 license: Apache-2.0
 metadata:
-  version: "1.2.0"
+  version: "2.0.0"
   author: Sintérgica AI
-  repository: https://github.com/Sintergica-AI/seo-geo-aeo
+  repository: https://github.com/Sintergica-AI/citable-seo-geo-aeo
 ---
 
-# Optimización SEO, AEO y GEO
+# Citable: optimización SEO, AEO y GEO
+
+> Que te encuentren y te citen.
 
 Proceso para que una página la encuentren los buscadores (SEO), la usen como respuesta directa (AEO) y la citen los asistentes de IA (GEO). Las tres capas comparten base: si el SEO técnico falla, lo demás no sirve.
 
@@ -34,7 +36,7 @@ Proceso para que una página la encuentren los buscadores (SEO), la usen como re
 ### Fase 1 · Inventario
 
 - Lista las URL del alcance (sitemap, rutas del framework o rastreo).
-- Por cada URL, ejecuta el script de auditoría para tener datos y no impresiones. Está en `scripts/auditar.py`, en la misma carpeta que este `SKILL.md` (sustituye `<skill>` por esa ruta, p. ej. `~/.agents/skills/seo-geo-aeo`). Necesita Python 3 y nada más:
+- Por cada URL, ejecuta el script de auditoría para tener datos y no impresiones. Está en `scripts/auditar.py`, en la misma carpeta que este `SKILL.md` (sustituye `<skill>` por esa ruta, p. ej. `~/.agents/skills/citable-seo-geo-aeo`). Necesita Python 3 y nada más:
   ```bash
   python3 <skill>/scripts/auditar.py pagina <url-o-archivo.html>
   python3 <skill>/scripts/auditar.py robots <dominio>

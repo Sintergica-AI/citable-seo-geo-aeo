@@ -1,20 +1,20 @@
 #!/usr/bin/env bash
 # Copyright 2026 Sintérgica AI
 # SPDX-License-Identifier: Apache-2.0
-# Instala la skill seo-geo-aeo para todos los agentes compatibles con SKILL.md.
+# Instala la skill citable-seo-geo-aeo para todos los agentes compatibles con SKILL.md.
 #
 #   ./install.sh                 en tu usuario (~/.agents/skills + enlaces)
 #   ./install.sh --project [dir] en un proyecto (dir/.agents/skills + enlaces)
 #   ./install.sh --all           crea enlaces aunque el agente no esté instalado
 #
-# La copia canónica vive en .agents/skills/seo-geo-aeo, que leen Codex, Grok y
+# La copia canónica vive en .agents/skills/citable-seo-geo-aeo, que leen Codex, Grok y
 # otros agentes. Para los que buscan en su propia carpeta se crea un enlace
 # simbólico: Claude Code (.claude), Gemini CLI (.gemini), Hermes (.hermes),
 # Cursor (.cursor) y OpenCode (.config/opencode, solo en el usuario).
 set -euo pipefail
 
-NAME="seo-geo-aeo"
-REPO="https://github.com/Sintergica-AI/seo-geo-aeo.git"
+NAME="citable-seo-geo-aeo"
+REPO="https://github.com/Sintergica-AI/citable-seo-geo-aeo.git"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
 
 SCOPE="user"; BASE="$HOME"; ALL=0
@@ -65,6 +65,16 @@ for agent in .claude .gemini .hermes .cursor; do
 done
 if [ "$SCOPE" = "user" ]; then
   link "$HOME/.config/opencode" "../../../.agents/skills/$NAME"
+fi
+
+# 3. Limpieza del nombre anterior (seo-geo-aeo): solo enlaces, nunca carpetas
+for old in "$BASE"/.claude/skills/seo-geo-aeo "$BASE"/.gemini/skills/seo-geo-aeo \
+           "$BASE"/.hermes/skills/seo-geo-aeo "$BASE"/.cursor/skills/seo-geo-aeo \
+           "$BASE"/.config/opencode/skills/seo-geo-aeo; do
+  if [ -L "$old" ]; then rm "$old"; echo "· Enlace anterior retirado: $old"; fi
+done
+if [ -d "$BASE/.agents/skills/seo-geo-aeo" ]; then
+  echo "! Queda la versión anterior en $BASE/.agents/skills/seo-geo-aeo; bórrala cuando quieras" >&2
 fi
 
 echo "Listo. Reinicia el agente para que cargue la skill."

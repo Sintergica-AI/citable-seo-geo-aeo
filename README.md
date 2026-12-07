@@ -1,6 +1,6 @@
-# seo-geo-aeo
+# Citable
 
-Skill para agentes de IA que audita y optimiza sitios web en tres capas:
+**Que te encuentren y te citen.** `citable-seo-geo-aeo` es una skill para agentes de IA que audita y optimiza sitios web en tres capas:
 
 - **SEO**: que Google y Bing rastreen, entiendan e indexen cada página.
 - **AEO** (Answer Engine Optimization): que la página sea la respuesta directa a una pregunta, en fragmentos destacados y asistentes de voz.
@@ -12,10 +12,10 @@ Sigue el formato abierto de skills (una carpeta con `SKILL.md`, `references/` y 
 
 ### Para todos tus agentes (recomendado)
 ```bash
-git clone https://github.com/Sintergica-AI/seo-geo-aeo.git /tmp/seo-geo-aeo && /tmp/seo-geo-aeo/install.sh
+git clone https://github.com/Sintergica-AI/citable-seo-geo-aeo.git /tmp/citable-seo-geo-aeo && /tmp/citable-seo-geo-aeo/install.sh
 ```
 
-El instalador deja la skill en `~/.agents/skills/seo-geo-aeo` y crea un enlace en la carpeta de cada agente que tengas instalado:
+El instalador deja la skill en `~/.agents/skills/citable-seo-geo-aeo` y crea un enlace en la carpeta de cada agente que tengas instalado:
 
 | Agente | Dónde la encuentra |
 |---|---|
@@ -36,7 +36,7 @@ En Windows, ejecútalo desde Git Bash o WSL, o copia la carpeta a mano en la rut
 ### Con el gestor `skills`
 Si usas el gestor de skills por npm, también puedes instalarla con:
 ```bash
-npx skills add Sintergica-AI/seo-geo-aeo
+npx skills add Sintergica-AI/citable-seo-geo-aeo
 ```
 
 ### Claude.ai o Claude Desktop
@@ -48,7 +48,7 @@ Agrega este bloque al archivo de instrucciones que lea tu agente (`AGENTS.md`, `
 ```markdown
 ## SEO, AEO y GEO
 Cuando la tarea sea optimizar o auditar SEO, AEO o GEO, metadatos, schema.org,
-sitemap, robots.txt o llms.txt, lee ~/.agents/skills/seo-geo-aeo/SKILL.md y sigue
+sitemap, robots.txt o llms.txt, lee ~/.agents/skills/citable-seo-geo-aeo/SKILL.md y sigue
 su proceso. Las referencias están en references/ y el script en scripts/auditar.py.
 ```
 
@@ -68,7 +68,7 @@ su proceso. Las referencias están en references/ y el script en scripts/auditar
 
 ## Uso
 
-Pídelo con tus palabras («optimiza el SEO de /precios», «¿por qué no salimos en ChatGPT?», «audita el schema del sitio») o invócala por su nombre (`/seo-geo-aeo` en los agentes con comandos de barra).
+Pídelo con tus palabras («optimiza el SEO de /precios», «¿por qué no salimos en ChatGPT?», «audita el schema del sitio») o invócala por su nombre (`/citable-seo-geo-aeo` en los agentes con comandos de barra).
 
 El script también se usa solo:
 ```bash
@@ -80,7 +80,7 @@ python3 scripts/auditar.py pagina https://ejemplo.com/ --json
 
 ## Actualizar
 ```bash
-git -C ~/.agents/skills/seo-geo-aeo pull
+git -C ~/.agents/skills/citable-seo-geo-aeo pull
 ```
 Los enlaces apuntan a esa carpeta, así que todos los agentes reciben la actualización.
 
@@ -91,4 +91,4 @@ Creada por [Sintérgica AI](https://www.sintergica.ai). Se distribuye con la [Li
 - indiques en los archivos que cambiaste que fueron modificados,
 - no uses el nombre ni los logotipos de Sintérgica AI para presentar tu versión como oficial o respaldada por nosotros.
 
-Si la mencionas o la publicas, agradecemos el crédito: «seo-geo-aeo, de Sintérgica AI».
+Si la mencionas o la publicas, agradecemos el crédito: «Citable, de Sintérgica AI».
