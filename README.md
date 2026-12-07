@@ -1,12 +1,56 @@
 # seo-geo-aeo
 
-Skill para Claude que audita y optimiza sitios web en tres capas:
+Skill para agentes de IA que audita y optimiza sitios web en tres capas:
 
 - **SEO**: que Google y Bing rastreen, entiendan e indexen cada página.
 - **AEO** (Answer Engine Optimization): que la página sea la respuesta directa a una pregunta, en fragmentos destacados y asistentes de voz.
 - **GEO** (Generative Engine Optimization): que ChatGPT, Claude, Perplexity, Gemini y AI Overviews la lean, confíen en ella y la citen.
 
-Funciona con cualquier stack (Next.js, Astro, WordPress, HTML estático) y en cualquier idioma. Antes de redactar, lee las reglas del proyecto (`CLAUDE.md`, `AGENTS.md`, guías de marca y de voz) y las respeta.
+Sigue el formato abierto de skills (una carpeta con `SKILL.md`, `references/` y `scripts/`), así que funciona con Claude Code, Codex, Gemini CLI, Grok CLI, Hermes, Cursor, OpenCode y cualquier agente que lea ese formato. Funciona con cualquier stack (Next.js, Astro, WordPress, HTML estático) y en cualquier idioma. Antes de redactar, lee las reglas del proyecto (`CLAUDE.md`, `AGENTS.md`, guías de marca y de voz) y las respeta.
+
+## Instalación
+
+### Para todos tus agentes (recomendado)
+```bash
+git clone https://github.com/Sintergica-AI/seo-geo-aeo.git /tmp/seo-geo-aeo && /tmp/seo-geo-aeo/install.sh
+```
+
+El instalador deja la skill en `~/.agents/skills/seo-geo-aeo` y crea un enlace en la carpeta de cada agente que tengas instalado:
+
+| Agente | Dónde la encuentra |
+|---|---|
+| Codex | `~/.agents/skills/` |
+| Grok CLI | `~/.agents/skills/` (también lee `~/.claude/skills/`) |
+| Claude Code | `~/.claude/skills/` (enlace) |
+| Gemini CLI | `~/.gemini/skills/` (enlace) |
+| Hermes | `~/.hermes/skills/` (enlace) |
+| Cursor | `~/.cursor/skills/` (enlace) |
+| OpenCode | `~/.config/opencode/skills/` (enlace) |
+
+Opciones:
+- `--project [carpeta]`: instala en un proyecto (`.agents/skills/` más enlaces en `.claude/`, `.gemini/` y `.cursor/` si existen) para versionarla con el repo y que la tenga todo el equipo.
+- `--all`: crea los enlaces aunque el agente todavía no esté instalado.
+
+En Windows, ejecútalo desde Git Bash o WSL, o copia la carpeta a mano en la ruta de tu agente.
+
+### Con el gestor `skills`
+Si usas el gestor de skills por npm, también puedes instalarla con:
+```bash
+npx skills add Sintergica-AI/seo-geo-aeo
+```
+
+### Claude.ai o Claude Desktop
+Descarga el repositorio como ZIP (Code → Download ZIP) y súbelo en Ajustes → Capacidades → Skills.
+
+### Agentes sin soporte de skills
+Agrega este bloque al archivo de instrucciones que lea tu agente (`AGENTS.md`, `GEMINI.md`, `.cursorrules`, `.github/copilot-instructions.md`, prompt de sistema), con la ruta de tu instalación:
+
+```markdown
+## SEO, AEO y GEO
+Cuando la tarea sea optimizar o auditar SEO, AEO o GEO, metadatos, schema.org,
+sitemap, robots.txt o llms.txt, lee ~/.agents/skills/seo-geo-aeo/SKILL.md y sigue
+su proceso. Las referencias están en references/ y el script en scripts/auditar.py.
+```
 
 ## Qué incluye
 
@@ -19,25 +63,11 @@ Funciona con cualquier stack (Next.js, Astro, WordPress, HTML estático) y en cu
 | `references/schema-plantillas.md` | JSON-LD listo para adaptar: Organization, WebSite, SoftwareApplication, Service, FAQPage, BreadcrumbList, BlogPosting, Event |
 | `references/informe-plantilla.md` | Formato del entregable por prioridad (crítico, importante, oportunidad) |
 | `scripts/auditar.py` | Auditoría automática de una página y de `robots.txt` / `llms.txt`. Python 3, sin dependencias |
-
-## Instalación
-
-### Claude Code, para todos tus proyectos
-```bash
-git clone https://github.com/Sintergica-AI/seo-geo-aeo.git ~/.claude/skills/seo-geo-aeo
-```
-
-### Claude Code, solo en un proyecto
-```bash
-git clone https://github.com/Sintergica-AI/seo-geo-aeo.git .claude/skills/seo-geo-aeo
-```
-
-### Claude.ai o Claude Desktop
-Descarga el repositorio como ZIP (Code → Download ZIP) y súbelo en Ajustes → Capacidades → Skills.
+| `install.sh` | Instalador para varios agentes |
 
 ## Uso
 
-Pídelo con tus palabras («optimiza el SEO de /precios», «¿por qué no salimos en ChatGPT?», «audita el schema del sitio») o invócala con `/seo-geo-aeo`.
+Pídelo con tus palabras («optimiza el SEO de /precios», «¿por qué no salimos en ChatGPT?», «audita el schema del sitio») o invócala por su nombre (`/seo-geo-aeo` en los agentes con comandos de barra).
 
 El script también se usa solo:
 ```bash
@@ -49,8 +79,9 @@ python3 scripts/auditar.py pagina https://ejemplo.com/ --json
 
 ## Actualizar
 ```bash
-git -C ~/.claude/skills/seo-geo-aeo pull
+git -C ~/.agents/skills/seo-geo-aeo pull
 ```
+Los enlaces apuntan a esa carpeta, así que todos los agentes reciben la actualización.
 
 ## Licencia
 MIT. Hecha por [Sintérgica AI](https://www.sintergica.ai).

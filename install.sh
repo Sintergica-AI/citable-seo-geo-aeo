@@ -1,0 +1,68 @@
+#!/usr/bin/env bash
+# Instala la skill seo-geo-aeo para todos los agentes compatibles con SKILL.md.
+#
+#   ./install.sh                 en tu usuario (~/.agents/skills + enlaces)
+#   ./install.sh --project [dir] en un proyecto (dir/.agents/skills + enlaces)
+#   ./install.sh --all           crea enlaces aunque el agente no esté instalado
+#
+# La copia canónica vive en .agents/skills/seo-geo-aeo, que leen Codex, Grok y
+# otros agentes. Para los que buscan en su propia carpeta se crea un enlace
+# simbólico: Claude Code (.claude), Gemini CLI (.gemini), Hermes (.hermes),
+# Cursor (.cursor) y OpenCode (.config/opencode, solo en el usuario).
+set -euo pipefail
+
+NAME="seo-geo-aeo"
+REPO="https://github.com/Sintergica-AI/seo-geo-aeo.git"
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd -P)"
+
+SCOPE="user"; BASE="$HOME"; ALL=0
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --project) SCOPE="project"; if [ -n "${2:-}" ] && [ "${2#-}" = "$2" ]; then BASE="$2"; shift; else BASE="$PWD"; fi ;;
+    --all) ALL=1 ;;
+    -h|--help) sed -n '2,11p' "$0"; exit 0 ;;
+    *) echo "Opción desconocida: $1" >&2; exit 1 ;;
+  esac
+  shift
+done
+BASE="$(cd "$BASE" && pwd -P)"
+CANON="$BASE/.agents/skills/$NAME"
+
+# 1. Copia canónica
+mkdir -p "$BASE/.agents/skills"
+if [ -L "$CANON" ]; then
+  echo "· $CANON es un enlace; se deja como está"
+elif [ "$(cd "$CANON" 2>/dev/null && pwd -P)" = "$HERE" ]; then
+  echo "· La skill ya está en $CANON"
+elif [ -d "$CANON/.git" ]; then
+  echo "· Actualizando $CANON"; git -C "$CANON" pull --ff-only -q
+elif [ -e "$CANON" ]; then
+  echo "· Ya existe $CANON (sin git); se reemplaza su contenido"
+  rsync -a --delete --exclude .git "$HERE/" "$CANON/"
+elif [ "$SCOPE" = "user" ] && command -v git >/dev/null; then
+  if [ -d "$HERE/.git" ]; then git clone -q "$HERE" "$CANON" && git -C "$CANON" remote set-url origin "$REPO"
+  else git clone -q "$REPO" "$CANON"; fi
+  echo "· Instalada en $CANON"
+else
+  mkdir -p "$CANON"; rsync -a --exclude .git "$HERE/" "$CANON/"
+  echo "· Copiada en $CANON"
+fi
+
+# 2. Enlaces para los agentes que no leen .agents/skills
+link() { # carpeta-del-agente  ruta-relativa-a-la-copia
+  local agent_dir="$1" rel="$2" dest="$1/skills/$NAME"
+  if [ ! -d "$agent_dir" ] && [ "$ALL" -eq 0 ]; then return; fi
+  mkdir -p "$agent_dir/skills"
+  if [ -L "$dest" ]; then ln -sfn "$rel" "$dest"; echo "· Enlace actualizado: $dest"
+  elif [ -e "$dest" ]; then echo "! $dest ya existe y no es un enlace; bórralo y vuelve a ejecutar para enlazarlo" >&2
+  else ln -s "$rel" "$dest"; echo "· Enlace: $dest"; fi
+}
+for agent in .claude .gemini .hermes .cursor; do
+  if [ "$SCOPE" = "project" ] && [ "$agent" = ".hermes" ]; then continue; fi
+  link "$BASE/$agent" "../../.agents/skills/$NAME"
+done
+if [ "$SCOPE" = "user" ]; then
+  link "$HOME/.config/opencode" "../../../.agents/skills/$NAME"
+fi
+
+echo "Listo. Reinicia el agente para que cargue la skill."

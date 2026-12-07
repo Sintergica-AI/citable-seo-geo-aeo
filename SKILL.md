@@ -1,6 +1,11 @@
 ---
 name: seo-geo-aeo
-description: Audita y optimiza un sitio o una página para buscadores (SEO), motores de respuesta y fragmentos destacados (AEO) y asistentes de IA que citan fuentes como ChatGPT, Claude, Perplexity, Gemini y AI Overviews (GEO). Úsala cuando se pida optimizar SEO, GEO o AEO, auditar metadatos, schema.org, sitemap, robots.txt o llms.txt, hacer que una página «salga en ChatGPT» o en Google, mejorar posicionamiento, preparar una página nueva para buscadores, o revisar por qué una página no aparece. Funciona con cualquier stack (Next.js, Astro, WordPress, HTML estático) y en cualquier idioma.
+description: Audita y optimiza sitios web para buscadores (SEO), respuestas directas y fragmentos destacados (AEO) y asistentes de IA que citan fuentes como ChatGPT, Claude, Perplexity y Gemini (GEO). Úsala al optimizar SEO, GEO o AEO, revisar metadatos, schema.org, sitemap, robots.txt o llms.txt, o cuando una página no aparece en Google o en ChatGPT.
+license: MIT
+metadata:
+  version: "1.1.0"
+  author: Sintérgica AI
+  repository: https://github.com/Sintergica-AI/seo-geo-aeo
 ---
 
 # Optimización SEO, AEO y GEO
@@ -29,12 +34,12 @@ Proceso para que una página la encuentren los buscadores (SEO), la usen como re
 ### Fase 1 · Inventario
 
 - Lista las URL del alcance (sitemap, rutas del framework o rastreo).
-- Por cada URL, ejecuta el script de auditoría para tener datos y no impresiones. Está en `scripts/auditar.py` dentro de la carpeta de esta skill (`.claude/skills/seo-geo-aeo/` en el proyecto o `~/.claude/skills/seo-geo-aeo/` en tu usuario):
+- Por cada URL, ejecuta el script de auditoría para tener datos y no impresiones. Está en `scripts/auditar.py`, en la misma carpeta que este `SKILL.md` (sustituye `<skill>` por esa ruta, p. ej. `~/.agents/skills/seo-geo-aeo`). Necesita Python 3 y nada más:
   ```bash
-  python3 .claude/skills/seo-geo-aeo/scripts/auditar.py pagina <url-o-archivo.html>
-  python3 .claude/skills/seo-geo-aeo/scripts/auditar.py robots <dominio>
+  python3 <skill>/scripts/auditar.py pagina <url-o-archivo.html>
+  python3 <skill>/scripts/auditar.py robots <dominio>
   ```
-  Si hay servidor de desarrollo, audita la versión local renderizada además de producción.
+  Si no puedes ejecutar comandos, revisa a mano con los checklists. Si hay servidor de desarrollo, audita la versión local renderizada además de producción.
 - Para cada página, anota la **consulta principal** (qué escribiría o preguntaría alguien para llegar aquí) y la **intención** (informativa, comparativa, transaccional, de marca).
 
 ### Fase 2 · SEO técnico
